@@ -1,0 +1,1274 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematika Cepat - Eksponen</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap');
+
+:root{
+  --navy:#082f49;
+  --blue:#075985;
+  --ocean:#0284c7;
+  --sky:#38bdf8;
+  --cyan:#a5f3fc;
+  --light:#e0f2fe;
+  --white:#ffffff;
+  --green:#10b981;
+  --red:#ef4444;
+  --gold:#fbbf24;
+  --ink:#123047;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Nunito',sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 10% 10%,#164e63 0,transparent 30%),
+    radial-gradient(circle at 90% 80%,#0369a1 0,transparent 35%),
+    linear-gradient(140deg,#082f49,#075985 55%,#0c4a6e);
+  overflow-x:hidden;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+
+.decoration{
+  position:fixed;
+  pointer-events:none;
+  opacity:.12;
+  color:white;
+  font-size:100px;
+}
+.d1{top:5%;left:3%}
+.d2{bottom:5%;right:4%;font-size:140px}
+.d3{top:50%;right:3%;font-size:55px}
+
+.container{
+  width:min(760px,94%);
+  margin:0 auto;
+  padding:25px 0 40px;
+  position:relative;
+  z-index:1;
+}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#e0f2fe;
+  margin-bottom:18px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
+.brand-icon{
+  width:40px;height:40px;
+  display:grid;place-items:center;
+  border-radius:13px;
+  background:#ffffff24;
+  font-size:23px;
+}
+
+.panel{
+  background:#f8fdff;
+  border-radius:27px;
+  padding:30px;
+  box-shadow:0 18px 55px #001c3060;
+}
+
+.screen{display:none}
+.screen.active{display:block;animation:appear .35s ease}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero{
+  text-align:center;
+  padding:15px 5px 22px;
+}
+
+.hero-emoji{
+  font-size:76px;
+  display:block;
+  margin-bottom:10px;
+  filter:drop-shadow(0 8px 8px #0284c740);
+}
+
+h1,h2,h3{
+  font-family:'Fredoka',sans-serif;
+  margin:0;
+}
+
+.hero h1{
+  color:var(--navy);
+  font-size:clamp(36px,8vw,54px);
+  line-height:1.1;
+}
+
+.hero h1 span{color:var(--ocean)}
+
+.subtitle{
+  color:#54738a;
+  font-size:16px;
+  margin:12px 0;
+  font-weight:700;
+}
+
+.tag{
+  display:inline-block;
+  padding:7px 14px;
+  background:#e0f2fe;
+  color:#075985;
+  border-radius:30px;
+  font-weight:900;
+  font-size:12px;
+  letter-spacing:.5px;
+}
+
+.input-group{
+  margin:18px 0;
+  text-align:left;
+}
+
+.input-group label{
+  display:block;
+  margin-bottom:7px;
+  font-size:14px;
+  font-weight:900;
+  color:#164e63;
+}
+
+.input-group input{
+  width:100%;
+  border:2px solid #cce6f5;
+  border-radius:13px;
+  padding:14px 16px;
+  outline:none;
+  font-size:16px;
+  background:white;
+  color:var(--navy);
+}
+
+.input-group input:focus{
+  border-color:var(--ocean);
+  box-shadow:0 0 0 3px #38bdf825;
+}
+
+.rules{
+  background:#eaf7fd;
+  border:1px solid #c8eafa;
+  border-radius:17px;
+  padding:16px;
+  margin:20px 0;
+  font-size:14px;
+  line-height:1.8;
+  color:#164e63;
+}
+
+.rules strong{color:#075985}
+
+.btn{
+  border:0;
+  border-radius:15px;
+  padding:15px 22px;
+  font-weight:900;
+  transition:.18s;
+}
+
+.btn:active,.answer-btn:active{transform:scale(.97)}
+
+.btn-primary{
+  width:100%;
+  color:white;
+  background:linear-gradient(135deg,#0284c7,#0369a1);
+  box-shadow:0 6px 0 #075985;
+  font-size:20px;
+  margin-top:8px;
+}
+
+.btn-primary:hover{filter:brightness(1.1)}
+
+.btn-secondary{
+  color:#075985;
+  background:#e0f2fe;
+}
+
+.btn:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+.game-head{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:9px;
+  margin-bottom:19px;
+}
+
+.stat{
+  background:#e8f6fc;
+  border-radius:13px;
+  padding:11px 7px;
+  text-align:center;
+}
+
+.stat small{
+  display:block;
+  color:#52738a;
+  font-weight:800;
+  font-size:11px;
+}
+
+.stat strong{
+  display:block;
+  color:#075985;
+  font-size:19px;
+  font-family:'Fredoka',sans-serif;
+}
+
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  font-size:13px;
+  font-weight:900;
+  color:#52738a;
+  margin-bottom:7px;
+}
+
+.progress-track{
+  height:9px;
+  background:#d9edf7;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.progress-fill{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#0284c7,#38bdf8);
+  transition:width .25s;
+  border-radius:20px;
+}
+
+.timer-area{
+  background:#e7f6fd;
+  border-radius:16px;
+  padding:12px 14px;
+  margin-bottom:19px;
+}
+
+.timer-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:9px;
+  font-weight:900;
+  color:#075985;
+  font-size:14px;
+}
+
+.timer-track{
+  height:13px;
+  border-radius:20px;
+  background:#c4e5f4;
+  overflow:hidden;
+}
+
+.timer-fill{
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#10b981,#a3e635);
+  transform-origin:left;
+  transition:width .05s linear,background .2s;
+}
+
+.timer-fill.warning{
+  background:linear-gradient(90deg,#f97316,#ef4444);
+}
+
+.question-card{
+  text-align:center;
+  padding:18px 10px 22px;
+}
+
+.question-number{
+  color:#0284c7;
+  font-weight:900;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+.question-card h2{
+  color:#082f49;
+  font-size:clamp(21px,5vw,29px);
+  margin:13px 0;
+  line-height:1.4;
+}
+
+.question{
+  min-height:115px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(25px,6vw,39px);
+  font-family:'Fredoka',sans-serif;
+  font-weight:700;
+  color:#075985;
+  line-height:1.4;
+  overflow-wrap:anywhere;
+}
+
+.question sub,.question sup{
+  font-size:.65em;
+}
+
+.combo{
+  display:inline-block;
+  background:#fff5d7;
+  color:#a16207;
+  border:1px solid #fcd34d;
+  border-radius:30px;
+  padding:6px 14px;
+  font-size:14px;
+  font-weight:900;
+  margin:5px;
+  min-height:30px;
+}
+
+.answers{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:15px;
+}
+
+.answer-btn{
+  min-height:76px;
+  padding:13px;
+  background:white;
+  border:2px solid #c8e5f4;
+  border-radius:17px;
+  color:#075985;
+  font-size:clamp(17px,4vw,23px);
+  font-family:'Fredoka',sans-serif;
+  font-weight:700;
+  transition:.15s;
+  overflow-wrap:anywhere;
+}
+
+.answer-btn:hover:not(:disabled){
+  background:#e0f2fe;
+  border-color:#0284c7;
+  transform:translateY(-2px);
+}
+
+.answer-btn.correct{
+  background:#d1fae5;
+  border-color:#10b981;
+  color:#065f46;
+}
+
+.answer-btn.wrong{
+  background:#fee2e2;
+  border-color:#ef4444;
+  color:#991b1b;
+}
+
+.answer-btn:disabled{cursor:default}
+
+.feedback{
+  display:none;
+  border-radius:17px;
+  padding:17px;
+  margin-top:19px;
+  line-height:1.6;
+  animation:appear .25s;
+}
+
+.feedback.show{display:block}
+.feedback.good{
+  background:#d1fae5;
+  border:1px solid #6ee7b7;
+  color:#065f46;
+}
+.feedback.bad{
+  background:#fff1f2;
+  border:1px solid #fda4af;
+  color:#9f1239;
+}
+
+.feedback h3{font-size:20px;margin-bottom:6px}
+.feedback p{margin:5px 0;font-size:14px}
+
+.next-btn{
+  display:none;
+  width:100%;
+  margin-top:14px;
+  background:#075985;
+  color:white;
+  font-size:17px;
+  box-shadow:0 5px 0 #082f49;
+}
+
+.next-btn.show{display:block}
+
+.result-hero{
+  text-align:center;
+  padding:8px 0 20px;
+}
+
+.result-hero .trophy{font-size:75px}
+.result-hero h1{
+  font-size:38px;
+  color:#075985;
+  margin:8px 0;
+}
+
+.score-number{
+  font-family:'Fredoka',sans-serif;
+  font-size:64px;
+  color:#0284c7;
+  line-height:1.1;
+}
+
+.score-caption{
+  color:#648093;
+  font-weight:800;
+}
+
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:20px 0;
+}
+
+.result-stat{
+  background:#e8f6fc;
+  padding:13px 5px;
+  border-radius:14px;
+  text-align:center;
+}
+
+.result-stat strong{
+  display:block;
+  font-size:24px;
+  color:#075985;
+  font-family:'Fredoka',sans-serif;
+}
+.result-stat small{font-size:11px;font-weight:900;color:#52738a}
+
+.collection{
+  background:#fff7dc;
+  border:1px solid #fde68a;
+  padding:15px;
+  border-radius:15px;
+  text-align:center;
+  color:#854d0e;
+  margin:15px 0;
+  font-weight:800;
+}
+
+.wrong-list{
+  margin-top:20px;
+}
+
+.wrong-list h3{
+  color:#075985;
+  margin-bottom:12px;
+}
+
+.wrong-item{
+  background:#fff1f2;
+  border-left:4px solid #ef4444;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:9px;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.wrong-item strong{color:#991b1b}
+
+.perfect{
+  background:#d1fae5;
+  color:#065f46;
+  padding:15px;
+  border-radius:13px;
+  font-weight:900;
+  text-align:center;
+}
+
+.result-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:20px;
+}
+
+.result-buttons button{margin:0}
+
+.footer{
+  text-align:center;
+  color:#c4e5f4;
+  font-size:12px;
+  font-weight:700;
+  margin-top:18px;
+}
+
+@media(max-width:500px){
+  .container{width:94%;padding-top:15px}
+  .panel{padding:20px 15px;border-radius:21px}
+  .hero{padding-top:5px}
+  .game-head{gap:6px}
+  .stat{padding:9px 3px}
+  .stat strong{font-size:17px}
+  .answers{gap:9px}
+  .answer-btn{min-height:72px;padding:9px 5px}
+  .question-card{padding:12px 3px}
+  .result-buttons{grid-template-columns:1fr}
+}
+
+@media(min-width:700px){
+  .panel{padding:34px}
+}
+</style>
+</head>
+
+<body>
+<div class="decoration d1">∑</div>
+<div class="decoration d2">²</div>
+<div class="decoration d3">√</div>
+
+<div class="container">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <span>MATEMATIKA CEPAT</span>
+    </div>
+    <span>FASE E • KELAS X</span>
+  </div>
+
+  <!-- LAYAR AWAL -->
+  <section id="startScreen" class="panel screen active">
+    <div class="hero">
+      <span class="hero-emoji">🧮⚡</span>
+      <span class="tag">ARENA ADU CEPAT</span>
+      <h1>Matematika <span>Cepat!</span></h1>
+      <p class="subtitle">Tantang dirimu menaklukkan dunia eksponen!</p>
+    </div>
+
+    <div class="input-group">
+      <label for="playerName">👤 NAMA PEMAIN</label>
+      <input id="playerName" type="text" maxlength="60"
+        placeholder="Masukkan nama lengkapmu">
+    </div>
+
+    <div class="input-group">
+      <label for="playerClass">🏫 KELAS</label>
+      <input id="playerClass" type="text" maxlength="30"
+        placeholder="Contoh: X-1">
+    </div>
+
+    <div class="rules">
+      <strong>🎮 CARA BERMAIN</strong><br>
+      ⚡ Jawab setiap soal sebelum timer 10 detik habis dengan memilih satu dari empat tombol angka. Jawaban benar berturut-turut membangun COMBO 🔥 hingga x3 untuk poin lebih besar. Jawaban salah atau waktu habis akan mereset combo, tetapi permainan tetap berlanjut!
+      <br><br>
+      🏆 Taklukkan 20 soal dan kumpulkan bintang sebanyak mungkin!
+    </div>
+
+    <button id="startBtn" class="btn btn-primary" disabled onclick="startGame()">
+      MULAI BERMAIN 🚀
+    </button>
+    <p style="text-align:center;color:#7893a4;font-size:12px;font-weight:700">
+      Rekor terbaik sesi ini: <span id="homeRecord">0</span> poin
+    </p>
+  </section>
+
+  <!-- LAYAR PERMAINAN -->
+  <section id="gameScreen" class="panel screen">
+    <div class="game-head">
+      <div class="stat">
+        <small>SOAL</small>
+        <strong id="questionCount">1/20</strong>
+      </div>
+      <div class="stat">
+        <small>SKOR</small>
+        <strong id="score">0</strong>
+      </div>
+      <div class="stat">
+        <small>COMBO 🔥</small>
+        <strong id="comboStat">x1</strong>
+      </div>
+    </div>
+
+    <div class="progress-info">
+      <span>Perjalanan Eksponen</span>
+      <span id="progressText">5%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="timer-area">
+      <div class="timer-label">
+        <span>⏱️ WAKTU TERSISA</span>
+        <span id="timerText">10.0 detik</span>
+      </div>
+      <div class="timer-track">
+        <div class="timer-fill" id="timerFill"></div>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-number" id="questionNumber">SOAL 01 DARI 20</div>
+      <h2 id="questionTitle">Hitung secepat kilat!</h2>
+      <div class="question" id="questionText"></div>
+      <div class="combo" id="comboLabel">🔥 COMBO: x1</div>
+    </div>
+
+    <div class="answers" id="answerButtons"></div>
+
+    <div id="feedback" class="feedback">
+      <h3 id="feedbackTitle"></h3>
+      <p id="feedbackText"></p>
+      <p id="feedbackExplanation"></p>
+    </div>
+
+    <button id="nextBtn" class="btn next-btn" onclick="nextQuestion()">
+      LANJUTKAN ➜
+    </button>
+  </section>
+
+  <!-- LAYAR HASIL -->
+  <section id="resultScreen" class="panel screen">
+    <div id="resultContent"></div>
+  </section>
+
+  <div class="footer">
+    🌊 MATEMATIKA CEPAT • BERPIKIR CEPAT, BERHITUNG TEPAT!
+    <br>Belajar Matematika Jadi Lebih Seru!
+  </div>
+</div>
+
+<script>
+/* DATA 20 SOAL */
+var questions = [
+{
+ q:"Nilai dari 3<sup>-2</sup> adalah ...",
+ a:["-9","-6","1/6","1/9"],
+ c:3,
+ exp:"Pangkat negatif berarti kebalikan bilangan berpangkat positif. Jadi 3⁻² = 1/3² = 1/9."
+},
+{
+ q:"Nilai 2<sup>0</sup> dan 2<sup>-1</sup> berturut-turut adalah ...",
+ a:["0 dan -2","1 dan 1/2","1 dan -2","0 dan 1/2"],
+ c:1,
+ exp:"Setiap bilangan bukan nol berpangkat nol bernilai 1. Sementara 2⁻¹ = 1/2."
+},
+{
+ q:"Hasil dari 2<sup>3</sup> × 2<sup>2</sup> adalah ...",
+ a:["2⁵ = 32","2⁶ = 64","4⁵ = 1024","2¹ = 2"],
+ c:0,
+ exp:"Jika bilangan pokok sama dikalikan, pangkat dijumlahkan: 2³ × 2² = 2⁵ = 32."
+},
+{
+ q:"Bentuk sederhana dari (a<sup>3</sup>)<sup>4</sup> adalah ...",
+ a:["a⁷","a⁶⁴","a⁸¹","a¹²"],
+ c:3,
+ exp:"Pangkat dari suatu pangkat berarti pangkat dikalikan: (a³)⁴ = a³ˣ⁴ = a¹²."
+},
+{
+ q:"Bentuk akar dari 5<sup>1/3</sup> adalah ...",
+ a:["√5","3√5","∛5","5√3"],
+ c:2,
+ exp:"Pangkat 1/3 menyatakan akar pangkat tiga. Jadi 5¹/³ = ∛5."
+},
+{
+ q:"Untuk a > 0, bentuk a<sup>m/n</sup> sama dengan ...",
+ a:["ⁿ√(aᵐ)","ᵐ√(aⁿ)","m × ⁿ√a","n × ᵐ√a"],
+ c:0,
+ exp:"Pangkat pecahan m/n dapat ditulis sebagai akar pangkat n dari a berpangkat m."
+},
+{
+ q:"Nilai dari 8<sup>2/3</sup> adalah ...",
+ a:["2","16","16/3","4"],
+ c:3,
+ exp:"8²/³ = (∛8)² = 2² = 4. Ingat, akar dikerjakan sebelum pangkat!"
+},
+{
+ q:"Bentuk akar dari a<sup>1/2</sup>, untuk a > 0, adalah ...",
+ a:["√a","a/2","2a","a²"],
+ c:0,
+ exp:"Pangkat 1/2 berarti akar kuadrat. Jadi a¹/² = √a."
+},
+{
+ q:"Bentuk sederhana dari (2<sup>5</sup> × 2<sup>-3</sup>) ÷ 2<sup>-1</sup> adalah ...",
+ a:["4","8","2","16"],
+ c:1,
+ exp:"Saat perkalian pangkat dijumlahkan dan saat pembagian dikurangkan: 2⁵⁻³⁻⁽⁻¹⁾ = 2³ = 8."
+},
+{
+ q:"Bentuk sederhana dari (x<sup>3</sup>y<sup>-2</sup>)<sup>2</sup> ÷ (xy<sup>-3</sup>) adalah ...",
+ a:["x⁷/y","x⁵y","x⁵/y⁷","x⁵/y"],
+ c:3,
+ exp:"(x³y⁻²)² = x⁶y⁻⁴. Kemudian dibagi xy⁻³ menghasilkan x⁵y⁻¹ = x⁵/y."
+},
+{
+ q:"Hasil dari √50 + √18 adalah ...",
+ a:["8√2","6√2","15√2","√68"],
+ c:0,
+ exp:"√50 = 5√2 dan √18 = 3√2. Jadi jumlahnya adalah 8√2."
+},
+{
+ q:"Untuk a > 0, hasil a<sup>1/2</sup> × a<sup>1/3</sup> adalah ...",
+ a:["a²/⁵","a⁵/⁶","a¹/⁶","a²/³"],
+ c:1,
+ exp:"Pangkat dengan bilangan pokok sama dijumlahkan: 1/2 + 1/3 = 3/6 + 2/6 = 5/6."
+},
+{
+ q:"Massa debu 0,00045 gram dalam notasi ilmiah adalah ...",
+ a:["4,5 × 10⁻³","4,5 × 10⁻⁵","4,5 × 10⁻⁴","4,5 × 10⁴"],
+ c:2,
+ exp:"Geser koma empat tempat ke kanan menjadi 4,5. Karena digeser ke kanan, pangkat sepuluh bernilai -4."
+},
+{
+ q:"Koloni bakteri mula-mula 200 sel dan berlipat dua setiap jam. Banyak bakteri setelah 5 jam adalah ...",
+ a:["2.000","6.400","3.200","12.800"],
+ c:1,
+ exp:"Jumlah bakteri = 200 × 2⁵ = 200 × 32 = 6.400 sel."
+},
+{
+ q:"Zat radioaktif bermassa 80 gram meluruh menjadi setengahnya setiap 3 hari. Massa setelah 12 hari adalah ...",
+ a:["2,5 gram","5 gram","10 gram","20 gram"],
+ c:1,
+ exp:"Dalam 12 hari terjadi 12/3 = 4 periode peluruhan. Massa = 80 × (1/2)⁴ = 80/16 = 5 gram."
+},
+{
+ q:"Penduduk suatu kota berjumlah 1.000.000 jiwa dan bertambah 10% setiap tahun. Jumlah setelah 2 tahun adalah ...",
+ a:["1.210.000","1.100.000","1.200.000","1.220.000"],
+ c:0,
+ exp:"Pertumbuhan majemuk: 1.000.000 × (1 + 0,1)² = 1.000.000 × 1,21 = 1.210.000 jiwa."
+},
+{
+ q:"Penyelesaian dari persamaan 2<sup>x</sup> = 32 adalah x = ...",
+ a:["4","6","5","16"],
+ c:2,
+ exp:"Ubah 32 menjadi 2⁵. Karena bilangan pokok sama, x = 5."
+},
+{
+ q:"Nilai x yang memenuhi 3<sup>2x-1</sup> = 27 adalah ...",
+ a:["1","3","2","4"],
+ c:2,
+ exp:"27 = 3³. Samakan pangkat: 2x - 1 = 3, sehingga 2x = 4 dan x = 2."
+},
+{
+ q:"Penyelesaian persamaan 4<sup>x+1</sup> = 8<sup>x-1</sup> adalah ...",
+ a:["1","3","7","5"],
+ c:3,
+ exp:"Ubah menjadi 2²⁽ˣ⁺¹⁾ = 2³⁽ˣ⁻¹⁾. Maka 2x + 2 = 3x - 3, sehingga x = 5."
+},
+{
+ q:"Langkah tepat untuk menyelesaikan 5<sup>x+2</sup> = 25<sup>x</sup> adalah ...",
+ a:[
+ "Mengubah 25 menjadi 5², lalu menyamakan pangkat",
+ "Membagi kedua ruas dengan 5, lalu menyamakan hasilnya",
+ "Mengalikan bilangan pokok 5 dengan 25",
+ "Langsung menyamakan pangkat menjadi x + 2 = x"
+ ],
+ c:0,
+ exp:"Karena 25 = 5², persamaan menjadi 5ˣ⁺² = 5²ˣ. Selanjutnya x + 2 = 2x, sehingga x = 2."
+}
+];
+
+/* STATUS PERMAINAN */
+var current = 0;
+var score = 0;
+var correctCount = 0;
+var combo = 0;
+var record = 0;
+var collectedStars = 0;
+var wrongAnswers = [];
+var playerName = "";
+var playerClass = "";
+var timerStart = 0;
+var timerRAF = null;
+var answered = false;
+var gameFinished = false;
+var gameSerial = 0;
+var answeredCount = 0;
+var DURATION = 10000;
+
+var $ = function(id){
+ return document.getElementById(id);
+};
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(function(s){
+   s.classList.remove("active");
+ });
+ $(id).classList.add("active");
+}
+
+$("playerName").addEventListener("input",validateStart);
+$("playerClass").addEventListener("input",validateStart);
+
+function validateStart(){
+ $("startBtn").disabled = !$("playerName").value.trim();
+}
+
+function startGame(){
+ if(!$("playerName").value.trim()) return;
+
+ playerName = $("playerName").value.trim();
+ playerClass = $("playerClass").value.trim() || "-";
+
+ current = 0;
+ score = 0;
+ correctCount = 0;
+ combo = 0;
+ collectedStars = 0;
+ wrongAnswers = [];
+ answeredCount = 0;
+ answered = false;
+ gameFinished = false;
+
+ gameSerial++;
+ showScreen("gameScreen");
+ renderQuestion();
+}
+
+function renderQuestion(){
+ if(current >= questions.length){
+   finishGame();
+   return;
+ }
+
+ answered = false;
+
+ var q = questions[current];
+
+ $("questionCount").textContent = (current+1)+"/20";
+ $("questionNumber").textContent =
+   "SOAL "+String(current+1).padStart(2,"0")+" DARI 20";
+
+ $("progressText").textContent =
+   Math.round((current+1)/20*100)+"%";
+
+ $("progressFill").style.width =
+   ((current+1)/20*100)+"%";
+
+ $("questionText").innerHTML = q.q;
+ $("questionTitle").textContent =
+   "Hitung secepat kilat!";
+
+ $("score").textContent = score;
+ $("comboStat").textContent = "x"+getMultiplier();
+
+ $("comboLabel").textContent =
+   combo >= 2 ? "🔥 COMBO x"+getMultiplier()+" AKTIF!" :
+   "🔥 COMBO: x1";
+
+ $("feedback").className = "feedback";
+ $("nextBtn").classList.remove("show");
+
+ var area = $("answerButtons");
+ area.innerHTML = "";
+
+ q.a.forEach(function(answer,index){
+   var btn = document.createElement("button");
+   btn.className = "answer-btn";
+   btn.type = "button";
+   btn.innerHTML = "<span style='font-size:13px;color:#38a5d3'>"+String.fromCharCode(65+index)+"</span><br>"+answer;
+   btn.onclick = function(){
+     submitAnswer(index);
+   };
+   area.appendChild(btn);
+ });
+
+ startTimer();
+}
+
+function getMultiplier(){
+ if(combo >= 3) return 3;
+ if(combo === 2) return 2;
+ return 1;
+}
+
+function startTimer(){
+ cancelAnimationFrame(timerRAF);
+ timerStart = performance.now();
+ updateTimer();
+}
+
+function updateTimer(){
+ if(answered || gameFinished) return;
+
+ var elapsed = performance.now()-timerStart;
+ var remaining = Math.max(0,DURATION-elapsed);
+ var ratio = remaining/DURATION;
+
+ $("timerFill").style.width = (ratio*100)+"%";
+ $("timerText").textContent =
+   (remaining/1000).toFixed(1)+" detik";
+
+ if(ratio <= 0.35){
+   $("timerFill").classList.add("warning");
+ }else{
+   $("timerFill").classList.remove("warning");
+ }
+
+ if(remaining <= 0){
+   timeOut();
+   return;
+ }
+
+ timerRAF = requestAnimationFrame(updateTimer);
+}
+
+function stopTimer(){
+ cancelAnimationFrame(timerRAF);
+}
+
+function submitAnswer(index){
+ if(answered || gameFinished) return;
+
+ answered = true;
+ stopTimer();
+
+ var q = questions[current];
+ var buttons = $("answerButtons").children;
+ var isCorrect = index === q.c;
+
+ answeredCount++;
+
+ Array.from(buttons).forEach(function(btn,i){
+   btn.disabled = true;
+   if(i === q.c) btn.classList.add("correct");
+   if(i === index && !isCorrect) btn.classList.add("wrong");
+ });
+
+ if(isCorrect){
+   combo++;
+   var multiplier = getMultiplier();
+   var points = 100*multiplier;
+
+   score += points;
+   correctCount++;
+   collectedStars++;
+
+   showFeedback(
+     true,
+     "🎉 HEBAT! JAWABANMU BENAR!",
+     "Kamu memperoleh +"+points+" poin ("+multiplier+"x).",
+     q.exp
+   );
+ }else{
+   combo = 0;
+
+   wrongAnswers.push({
+     number:current+1,
+     question:q.q,
+     chosen:q.a[index],
+     correct:q.a[q.c],
+     explanation:q.exp,
+     timeout:false
+   });
+
+   showFeedback(
+     false,
+     "💪 BELUM TEPAT, TETAP SEMANGAT!",
+     "Jawaban yang benar adalah "+q.a[q.c]+". Combo kembali ke x1.",
+     q.exp
+   );
+ }
+
+ updateStats();
+ $("nextBtn").classList.add("show");
+}
+
+function timeOut(){
+ if(answered || gameFinished) return;
+
+ answered = true;
+ stopTimer();
+
+ var q = questions[current];
+
+ answeredCount++;
+ combo = 0;
+
+ Array.from($("answerButtons").children).forEach(function(btn,i){
+   btn.disabled = true;
+   if(i === q.c) btn.classList.add("correct");
+ });
+
+ wrongAnswers.push({
+   number:current+1,
+   question:q.q,
+   chosen:"Waktu habis",
+   correct:q.a[q.c],
+   explanation:q.exp,
+   timeout:true
+ });
+
+ showFeedback(
+   false,
+   "⏰ WAKTU HABIS!",
+   "Jangan menyerah! Jawaban yang benar: "+q.a[q.c]+".",
+   q.exp
+ );
+
+ updateStats();
+ $("nextBtn").classList.add("show");
+}
+
+function showFeedback(good,title,message,explanation){
+ var el = $("feedback");
+ el.className = "feedback show "+(good?"good":"bad");
+
+ $("feedbackTitle").textContent = title;
+ $("feedbackText").textContent = message;
+ $("feedbackExplanation").textContent =
+   "💡 Pembahasan: "+explanation;
+}
+
+function updateStats(){
+ $("score").textContent = score;
+ $("comboStat").textContent = "x"+getMultiplier();
+
+ $("comboLabel").textContent =
+   combo >= 2 ? "🔥 COMBO x"+getMultiplier()+" AKTIF!" :
+   "🔥 COMBO: x1";
+}
+
+function nextQuestion(){
+ if(!answered) return;
+
+ current++;
+
+ if(current >= questions.length){
+   finishGame();
+ }else{
+   renderQuestion();
+ }
+}
+
+/* HASIL PERMAINAN DAN PENGIRIMAN NILAI */
+function finishGame(){
+ if(gameFinished) return;
+
+ gameFinished = true;
+ stopTimer();
+
+ record = Math.max(record,score);
+ $("homeRecord").textContent = record;
+
+ showScreen("resultScreen");
+ renderResult();
+
+ /* PENGIRIMAN NILAI OTOMATIS - SATU KALI PER PERMAINAN */
+ if(!window._zmSentSerial || window._zmSentSerial !== gameSerial){
+   window._zmSentSerial = gameSerial;
+   zmKirimNilai(
+     $("resultScreen"),
+     playerName,
+     playerClass,
+     correctCount,
+     questions.length
+   );
+ }
+}
+
+function renderResult(){
+ var percentage = Math.round(correctCount/questions.length*100);
+ var title = "";
+ var emoji = "";
+
+ if(percentage >= 90){
+   title = "MASTER EKSPONEN!";
+   emoji = "🏆";
+ }else if(percentage >= 75){
+   title = "HEBAT SEKALI!";
+   emoji = "🥇";
+ }else if(percentage >= 60){
+   title = "KERJA BAGUS!";
+   emoji = "🌟";
+ }else if(percentage >= 40){
+   title = "TERUS BERLATIH!";
+   emoji = "💪";
+ }else{
+   title = "PEJUANG MATEMATIKA!";
+   emoji = "🚀";
+ }
+
+ var html = `
+   <div class="result-hero">
+     <div class="trophy">${emoji}</div>
+     <h1>${title}</h1>
+     <p class="subtitle">Permainan selesai, ${escapeHTML(playerName)}!</p>
+     <div class="score-number">${score}</div>
+     <div class="score-caption">TOTAL POIN KAMU</div>
+   </div>
+
+   <div class="result-stats">
+     <div class="result-stat">
+       <strong>${correctCount}</strong>
+       <small>BENAR</small>
+     </div>
+     <div class="result-stat">
+       <strong>${20-correctCount}</strong>
+       <small>BELUM TEPAT</small>
+     </div>
+     <div class="result-stat">
+       <strong>${percentage}%</strong>
+       <small>AKURASI</small>
+     </div>
+   </div>
+
+   <div class="collection">
+     ⭐ KOLEKSI BINTANG: ${collectedStars} / 20
+     <br>
+     <span style="font-size:12px">
+       ${collectedStars >= 15 ? "Luar biasa! Kamu menguasai arena eksponen!" :
+       collectedStars >= 10 ? "Keren! Terus tingkatkan kemampuanmu!" :
+       "Setiap latihan membuatmu semakin hebat!"}
+     </span>
+   </div>
+
+   <div class="perfect" style="display:${wrongAnswers.length===0?"block":"none"}">
+     🎊 SEMPURNA! Semua soal berhasil kamu jawab dengan benar!
+   </div>
+
+   <div class="wrong-list">
+     <h3>📝 EVALUASI JAWABAN</h3>
+     <div id="wrongItems"></div>
+   </div>
+
+   <div class="result-buttons">
+     <button class="btn btn-primary" onclick="replayGame()">
+       🔄 MAIN LAGI
+     </button>
+     <button class="btn btn-secondary" onclick="backHome()">
+       🏠 MENU UTAMA
+     </button>
+   </div>
+ `;
+
+ $("resultContent").innerHTML = html;
+
+ var wrongArea = $("wrongItems");
+
+ if(wrongAnswers.length === 0){
+   wrongArea.innerHTML =
+     '<p style="color:#059669;font-weight:800">Tidak ada jawaban yang salah. Pertahankan prestasimu!</p>';
+ }else{
+   wrongAnswers.forEach(function(item){
+     var div = document.createElement("div");
+     div.className = "wrong-item";
+
+     var number = document.createElement("strong");
+     number.textContent = "Soal "+item.number;
+
+     var question = document.createElement("div");
+     question.innerHTML = item.question;
+
+     var answer = document.createElement("div");
+     answer.textContent =
+       "Jawabanmu: "+item.chosen;
+
+     var correct = document.createElement("div");
+     correct.textContent =
+       "Jawaban benar: "+item.correct;
+
+     var explanation = document.createElement("div");
+     explanation.textContent =
+       "💡 "+item.explanation;
+
+     div.appendChild(number);
+     div.appendChild(question);
+     div.appendChild(answer);
+     div.appendChild(correct);
+     div.appendChild(explanation);
+
+     wrongArea.appendChild(div);
+   });
+ }
+}
+
+function replayGame(){
+ /* Kosongkan wadah layar akhir sebelum permainan berikutnya */
+ $("resultScreen").innerHTML =
+   '<div id="resultContent"></div>';
+
+ startGame();
+}
+
+function backHome(){
+ $("resultScreen").innerHTML =
+   '<div id="resultContent"></div>';
+
+ $("playerName").value = playerName;
+ $("playerClass").value = playerClass;
+ validateStart();
+
+ showScreen("startScreen");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(ch){
+   return {
+     "&":"&amp;",
+     "<":"&lt;",
+     ">":"&gt;",
+     '"':"&quot;",
+     "'":"&#39;"
+   }[ch];
+ });
+}
+
+</script>
+
+<!-- BLOK WAJIB ZUPERMEDIA: TEMPEL UTUH -->
+<script>
+var ZM_KUIS="Kuis: Eksponen Bilangan berpangkat dan Persamaan Ekspone - Kelas 10";
+function zmStatus(el){var st=document.createElement("div");st.style.cssText="margin:14px auto;padding:12px 14px;border-radius:14px;max-width:440px;text-align:center;font:600 15px system-ui,sans-serif;background:#ecfdf5;color:#065f46;border:2px solid #34d399";(el||document.body).appendChild(st);return st;}
+function zmSimpan(st,data,teksOk){
+  if(!(window.google&&google.script&&google.script.run)){
+    st.style.background="#fffbeb";st.style.color="#92400e";st.style.borderColor="#fbbf24";
+    st.textContent="ℹ️ Mode coba: hasil belum disimpan. Hasil otomatis tersimpan kalau dibuka dari link guru.";return;
+  }
+  function kirim(){
+    st.textContent="📤 Menyimpan hasil…";
+    google.script.run.withSuccessHandler(function(){st.textContent=teksOk;})
+      .withFailureHandler(function(){st.textContent="⚠️ Hasil belum tersimpan. ";var b=document.createElement("button");b.type="button";b.textContent="Coba lagi";b.style.cssText="margin-left:6px;padding:6px 12px;border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;cursor:pointer";b.onclick=kirim;st.appendChild(b);})
+      .simpanNilai(data);
+  }
+  kirim();
+}
+function zmKirimNilai(el,nama,kelas,benar,total){
+  benar=Number(benar)||0;total=Number(total)||0;
+  var nilai=total>0?Math.round(benar/total*100):0;
+  zmSimpan(zmStatus(el),{kuis:ZM_KUIS,nama:String(nama||""),kelas:String(kelas||""),benar:benar,total:total},"✅ Nilai "+nilai+" sudah tersimpan di daftar nilai guru");
+  return nilai;
+}
+</script>
+</body>
+</html>
